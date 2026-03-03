@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web2Go — Web Development & Digital Solutions</title>
+  <meta name="description" content="Web2Go s.r.o. — Professional web development, design, and digital consulting based in Slovakia." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #050810;
+      --bg2: #0d1120;
+      --bg3: #141828;
+      --border: rgba(255,255,255,0.07);
+      --text: #e2e8f8;
+      --muted: #6b7a99;
+      --accent: #0ea5e9;
+      --accent2: #38bdf8;
+      --teal: #2dd4bf;
+      --gradient: linear-gradient(135deg, #0ea5e9 0%, #2dd4bf 100%);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* GRID BG */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(14,165,233,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(14,165,233,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glow {
+      position: fixed;
+      top: -300px;
+      right: -200px;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(14,165,233,0.1) 0%, transparent 65%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glow2 {
+      position: fixed;
+      bottom: -200px;
+      left: -100px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(45,212,191,0.07) 0%, transparent 65%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 5rem;
+      background: rgba(5,8,16,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      background: var(--gradient);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .logo-text span { color: var(--accent2); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--gradient);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.55rem 1.2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .nav-cta:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-inner { max-width: 780px; }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(14,165,233,0.1);
+      border: 1px solid rgba(14,165,233,0.2);
+      color: var(--accent2);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.35rem 1rem;
+      border-radius: 100px;
+      margin-bottom: 2rem;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 6vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero h1 .gradient {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.75;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.8rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--gradient);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(14,165,233,0.3);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg3);
+      border-color: rgba(255,255,255,0.15);
+      transform: translateY(-1px);
+    }
+
+    /* TRUST BAR */
+    .trust-bar {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+      background: var(--bg2);
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .trust-item span:first-child { font-size: 1.1rem; }
+
+    /* SECTIONS */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 6rem 4rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 520px;
+      margin-bottom: 3rem;
+      line-height: 1.7;
+    }
+
+    /* SERVICES */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .service-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: all 0.25s;
+      cursor: default;
+    }
+
+    .service-card:hover {
+      background: var(--bg3);
+      border-color: rgba(14,165,233,0.25);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(14,165,233,0.08);
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(14,165,233,0.1);
+      border: 1px solid rgba(14,165,233,0.15);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .service-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .service-desc {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* WHY US */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .why-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem 1.8rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      transition: all 0.2s;
+    }
+
+    .why-card:hover {
+      border-color: rgba(14,165,233,0.2);
+      background: var(--bg3);
+    }
+
+    .why-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .why-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .why-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* STATS */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .stat {
+      background: var(--bg2);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: background 0.2s;
+    }
+
+    .stat:hover { background: var(--bg3); }
+
+    .stat-num {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-lbl {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    /* PROCESS */
+    .process-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      counter-reset: step;
+    }
+
+    .process-item {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem 1.8rem;
+      transition: all 0.2s;
+      counter-increment: step;
+    }
+
+    .process-item:hover {
+      border-color: rgba(14,165,233,0.2);
+      transform: translateX(4px);
+    }
+
+    .process-num {
+      width: 36px;
+      height: 36px;
+      background: var(--gradient);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: #fff;
+      flex-shrink: 0;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .process-title {
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .process-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* CONTACT */
+    .contact-wrap {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 3.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-wrap::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(14,165,233,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .contact-wrap h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.8rem;
+    }
+
+    .contact-wrap p {
+      color: var(--muted);
+      margin-bottom: 2rem;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.75rem 1.4rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .contact-link:hover {
+      border-color: rgba(14,165,233,0.3);
+      background: rgba(14,165,233,0.06);
+      transform: translateY(-2px);
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-copy {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .footer-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* DIVIDER */
+    hr { border: none; border-top: 1px solid var(--border); }
+
+    /* FADE */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .trust-bar { padding: 1.2rem 1.5rem; gap: 1.5rem; }
+      section { padding: 4rem 1.5rem; }
+      .why-grid { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      footer { padding: 1.5rem; flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .stats-row { grid-template-columns: 1fr; }
+      .contact-wrap { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="glow"></div>
+<div class="glow2"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-mark">W2</div>
+    <span class="logo-text">Web<span>2</span>Go</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get a quote →</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-pill">🇸🇰 Based in Bytča, Slovakia</div>
+    <h1>We Build <span class="gradient">Digital Products</span><br />That Work.</h1>
+    <p class="hero-sub">
+      Web development, design, and digital consulting for businesses that want to stand out online. Fast, reliable, and built to last.
+    </p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn btn-primary">Start a project →</a>
+      <a href="#services" class="btn btn-ghost">Our services</a>
+    </div>
+  </div>
+</div>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><span>⚡</span><span>Fast delivery</span></div>
+  <div class="trust-item"><span>🔒</span><span>Secure & reliable</span></div>
+  <div class="trust-item"><span>📱</span><span>Mobile-first design</span></div>
+  <div class="trust-item"><span>🤝</span><span>Long-term partnership</span></div>
+  <div class="trust-item"><span>☁️</span><span>Cloud-ready</span></div>
+</div>
+
+<!-- STATS -->
+<section style="padding-bottom: 0;">
+  <div class="stats-row fade-in">
+    <div class="stat">
+      <div class="stat-num">2023</div>
+      <div class="stat-lbl">Founded</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">8+</div>
+      <div class="stat-lbl">Years of expertise</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-lbl">Client focus</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">SK</div>
+      <div class="stat-lbl">Bytča, Slovakia</div>
+    </div>
+  </div>
+</section>
+
+<hr style="max-width:1100px; margin: 4rem auto 0; border-color: rgba(255,255,255,0.06);" />
+
+<!-- SERVICES -->
+<section id="services">
+  <p class="section-label fade-in">// what we do</p>
+  <h2 class="section-title fade-in">Services</h2>
+  <p class="section-desc fade-in">From initial concept to live product — we cover the full digital spectrum.</p>
+
+  <div class="services-grid">
+    <div class="service-card fade-in">
+      <div class="service-icon">🌐</div>
+      <div class="service-title">Web Development</div>
+      <p class="service-desc">Custom websites and web applications built with modern technologies. Fast, accessible, and scalable from day one.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">🎨</div>
+      <div class="service-title">Design & UX</div>
+      <p class="service-desc">Interfaces that look great and feel even better. Design with purpose — every pixel serves a reason.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">☁️</div>
+      <div class="service-title">Cloud & Azure</div>
+      <p class="service-desc">Microsoft Azure infrastructure, deployment pipelines, and cloud-native solutions for scalable applications.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">📱</div>
+      <div class="service-title">Mobile-First Apps</div>
+      <p class="service-desc">Progressive web apps and responsive interfaces optimized for every device and screen size.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">📣</div>
+      <div class="service-title">Digital Marketing</div>
+      <p class="service-desc">Online presence strategy, SEO foundations, and marketing-ready web experiences that convert visitors.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-icon">🔧</div>
+      <div class="service-title">Consulting</div>
+      <p class="service-desc">Technical consulting, architecture reviews, and strategic advice for your digital transformation journey.</p>
+    </div>
+  </div>
+</section>
+
+<hr style="max-width:1100px; margin: 0 auto; border-color: rgba(255,255,255,0.06);" />
+
+<!-- WHY US -->
+<section id="why">
+  <p class="section-label fade-in">// why web2go</p>
+  <h2 class="section-title fade-in">Why Work With Us</h2>
+  <p class="section-desc fade-in">Senior-level expertise without the big agency overhead.</p>
+
+  <div class="why-grid">
+    <div class="why-card fade-in">
+      <div class="why-icon">🏆</div>
+      <div>
+        <div class="why-title">Senior Expertise</div>
+        <p class="why-desc">8+ years of frontend engineering at companies like Avast, NN, and Gen. You get senior-level work, not a junior learning on your project.</p>
+      </div>
+    </div>
+    <div class="why-card fade-in">
+      <div class="why-icon">⚡</div>
+      <div>
+        <div class="why-title">Fast & Focused</div>
+        <p class="why-desc">No bloated teams, no bureaucracy. Direct communication, quick decisions, and delivery that actually meets deadlines.</p>
+      </div>
+    </div>
+    <div class="why-card fade-in">
+      <div class="why-icon">🔍</div>
+      <div>
+        <div class="why-title">Attention to Detail</div>
+        <p class="why-desc">The small things make the difference. We sweat the details on code quality, performance, and user experience so you don't have to.</p>
+      </div>
+    </div>
+    <div class="why-card fade-in">
+      <div class="why-icon">🤝</div>
+      <div>
+        <div class="why-title">Long-Term Partner</div>
+        <p class="why-desc">We don't disappear after launch. We build lasting relationships and support your product as it grows.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr style="max-width:1100px; margin: 0 auto; border-color: rgba(255,255,255,0.06);" />
+
+<!-- PROCESS -->
+<section id="process">
+  <p class="section-label fade-in">// how it works</p>
+  <h2 class="section-title fade-in">Our Process</h2>
+  <p class="section-desc fade-in">Simple, transparent, and built around your needs.</p>
+
+  <div class="process-list">
+    <div class="process-item fade-in">
+      <div class="process-num">01</div>
+      <div>
+        <div class="process-title">Discovery & Brief</div>
+        <p class="process-desc">We start with a conversation. What are you building? Who's it for? What does success look like? We map the full scope before writing a single line of code.</p>
+      </div>
+    </div>
+    <div class="process-item fade-in">
+      <div class="process-num">02</div>
+      <div>
+        <div class="process-title">Design & Architecture</div>
+        <p class="process-desc">Wireframes, design system, and technical architecture. You see exactly what we're building before we build it — no surprises.</p>
+      </div>
+    </div>
+    <div class="process-item fade-in">
+      <div class="process-num">03</div>
+      <div>
+        <div class="process-title">Development & Review</div>
+        <p class="process-desc">Iterative development with regular check-ins. You're always in the loop. Feedback loops are fast; changes are easy early.</p>
+      </div>
+    </div>
+    <div class="process-item fade-in">
+      <div class="process-num">04</div>
+      <div>
+        <div class="process-title">Launch & Support</div>
+        <p class="process-desc">Smooth deployment, performance testing, and post-launch support. We hand over docs, training, and stay on call for anything you need.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr style="max-width:1100px; margin: 0 auto; border-color: rgba(255,255,255,0.06);" />
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap fade-in">
+    <h2>Ready to build something?</h2>
+    <p>Tell us about your project. We'll get back to you within 24 hours.</p>
+    <div class="contact-links">
+      <a href="https://web2go.sk" class="contact-link">🌐 web2go.sk</a>
+      <a href="https://www.linkedin.com/in/roman-busfy-798a9116b/" target="_blank" class="contact-link">💼 LinkedIn</a>
+      <a href="mailto:info@web2go.sk" class="contact-link">✉️ info@web2go.sk</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <a href="#" class="logo" style="text-decoration:none;">
+      <div class="logo-mark" style="width:26px;height:26px;font-size:0.7rem;border-radius:7px;">W2</div>
+      <span class="logo-text" style="font-size:0.95rem;">Web<span>2</span>Go</span>
+    </a>
+  </div>
+  <div class="footer-copy">© 2026 Web2Go s.r.o. · Bytča, Slovakia · IČO: 55086233</div>
+  <div class="footer-meta">Built with ❤️ in Slovakia</div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 70);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
